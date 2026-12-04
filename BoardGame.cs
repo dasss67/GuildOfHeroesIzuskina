@@ -3,7 +3,21 @@ public class BoardGame {
     public int MinPlayers;
     public int MaxPlayers;
     public int PlayTimeMinutes;
-    public double Rating;
+    private double _rating;
+
+public double Rating {
+    get {
+        return _rating;
+    }
+
+    private set {
+        if (value < 0 || value > 10) {
+            return;
+        }
+
+        _rating = value;
+    }
+}
 
     public BoardGame(string title, int minPlayers, int maxPlayers, int playTimeMinutes) {
         Title = title;
