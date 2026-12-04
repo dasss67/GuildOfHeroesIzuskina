@@ -15,4 +15,11 @@ public class BoardGame {
     public BoardGame(string title, int minPlayers, int maxPlayers, int playTimeMinutes) {
     Rating = 0.0;   // задаётся автоматически
 }
+public void SetRating(double rating) {
+    if (rating < 0 || rating > 10) {
+        return;
+    }
+
+    Rating = rating;
+}
 }

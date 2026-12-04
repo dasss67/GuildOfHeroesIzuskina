@@ -19,3 +19,25 @@ yaroslav.GainExperience(25);
 
 Console.WriteLine($"После лечения, Ярослав: {yaroslav.Health}");
 Console.WriteLine($"Опыт Ярослава: {yaroslav.Experience}");
+bool yaroslavAlive = yaroslav.IsAlive();
+Console.WriteLine($"Ярослав жив: {yaroslavAlive}");
+Console.WriteLine($"Артём жив: {artem.IsAlive()}");
+
+if (yaroslavAlive) {
+    Console.WriteLine("Ярослав может продолжать приключение.");
+} else {
+    Console.WriteLine("Ярослав больше не может сражаться.");
+}
+string info = yaroslav.GetInfo();
+Console.WriteLine("Строка получена. Сейчас выведем её:");
+Console.WriteLine(info);
+
+Console.WriteLine();
+Console.WriteLine(anastasia.GetInfo());
+Console.WriteLine();
+Console.WriteLine(artem.GetInfo());
+Console.WriteLine($"Рейтинг Уно до: {uno.Rating}");
+uno.SetRating(6.5);
+Console.WriteLine($"Рейтинг Уно после допустимого: {uno.Rating}");
+uno.SetRating(-3);
+Console.WriteLine($"Рейтинг Уно после недопустимого: {uno.Rating}");
