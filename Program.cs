@@ -30,13 +30,7 @@ foreach (Hero hero in guild.Heroes) {
     Console.WriteLine();
 }
 
-int strongCount = 0;
-foreach (Hero hero in guild.Heroes) {
-    if (hero.Health >= 120) {
-        strongCount += 1;
-    }
-}
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {strongCount}");
+Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
 
 if (guild.Heroes.Count > 0) {
     Hero strongest = guild.Heroes[0];
@@ -53,10 +47,11 @@ BoardGame carcassonne = new BoardGame("Каркассон", 2, 5, 45);
 BoardGame uno = new BoardGame("Уно", 2, 10, 20);
 BoardGame gloomhaven = new BoardGame("Gloomhaven", 1, 4, 120);
 
-List<BoardGame> games = new List<BoardGame>();
-games.Add(carcassonne);
-games.Add(uno);
-games.Add(gloomhaven);
+Catalog catalog = new Catalog("Каталог настольных игр");
+catalog.AddGame(carcassonne);
+catalog.AddGame(uno);
+catalog.AddGame(gloomhaven);
+catalog.AddGame(newGame);
 
 Console.WriteLine();
 Console.WriteLine($">>> Каталог: {games.Count} игр <<<");
@@ -77,6 +72,15 @@ foreach (BoardGame game in games) {
     if (game.PlayTimeMinutes >= 60) {
         longGames += 1;
     }
+    Hero? found = guild.FindHeroByName(" аРтЁм ");
+if (found != null) {
+    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
+} else {
+    Console.WriteLine("По запросу « аРтЁм » никого нет.");
+}
+Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
+Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
+Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
 }
 Console.WriteLine($"Долгих игр (от 60 мин): {longGames}");
 
