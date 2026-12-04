@@ -72,15 +72,16 @@ public void TakeDamage(int damage) {
     Health += amount;
 }
 }
-public void GainExperience(int amount) {
+public bool CanGainExperience(int amount) {
     if (amount <= 0) {
-        return;
+        return false;
     }
+    return amount <= int.MaxValue - Experience;
+}
 
-    if (amount > 2147483647 - Experience) {
-        return;
-    }
-
+public void GainExperience(int amount) {
+    if (!CanGainExperience(amount)) {
+        return;    }
     Experience += amount;
 }
 public bool IsAlive() {

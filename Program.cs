@@ -10,38 +10,20 @@ alexander.TakeDamage(10);
 alexander.Heal(10);
 
 Guild guild = new Guild("Гильдия героев");
-guild.Heroes.Add(yaroslav);
-guild.Heroes.Add(anastasia);
-guild.Heroes.Add(artem);
-guild.Heroes.Add(alexander);
-guild.Heroes.Add(sergey);
+guild.AddHero(yaroslav);
+guild.AddHero(anastasia);
+guild.AddHero(artem);
+guild.AddHero(alexander);
+guild.AddHero(sergey);
 
-Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-Console.WriteLine($"Участников: {guild.Heroes.Count}");
-
-if (guild.Heroes.Count > 0) {
-    Console.WriteLine($"Первый: {guild.Heroes[0].Name}");
-    Console.WriteLine($"Последний: {guild.Heroes[guild.Heroes.Count - 1].Name}");
-}
-
+Console.WriteLine($">>> {guild.Name}: участников {guild.MemberCount} <<<");
 Console.WriteLine();
-foreach (Hero hero in guild.Heroes) {
-    Console.WriteLine(hero.GetInfo());
-    Console.WriteLine();
-}
 
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
+QuestBoard board = new QuestBoard(guild);
 
-if (guild.Heroes.Count > 0) {
-    Hero strongest = guild.Heroes[0];
-    foreach (Hero hero in guild.Heroes) {
-        if (hero.Health > strongest.Health) {
-            strongest = hero;
-        }
-    }
-    Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
-}
-
+Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
+Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
+Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
 
 BoardGame carcassonne = new BoardGame("Каркассон", 2, 5, 45);
 BoardGame uno = new BoardGame("Уно", 2, 10, 20);
@@ -51,10 +33,18 @@ Catalog catalog = new Catalog("Каталог настольных игр");
 catalog.AddGame(carcassonne);
 catalog.AddGame(uno);
 catalog.AddGame(gloomhaven);
+
+Loan loan = new Loan(1);
+Console.WriteLine($"Выдача: {loan.TryStart(carcassonne)}");
+Console.WriteLine($"Завершение: {loan.TryFinish()}");
+Console.WriteLine($"Повтор: {loan.TryFinish()}");
+
+BoardGame newGame = new BoardGame("Монополия", 2, 6, 120);
 catalog.AddGame(newGame);
 
-Console.WriteLine();
-Console.WriteLine($">>> Каталог: {games.Count} игр <<<");
+List<BoardGame> games = catalog.GetGames();
+
+Console.WriteLine($">>> {catalog.Name}: {catalog.GameCount} игр <<<");
 if (games.Count > 0) {
     Console.WriteLine($"Первая: {games[0].Title}");
     Console.WriteLine($"Последняя: {games[games.Count - 1].Title}");
@@ -64,25 +54,30 @@ foreach (BoardGame game in games) {
     Console.WriteLine($"{game.Title}: {game.MinPlayers}-{game.MaxPlayers}, {game.PlayTimeMinutes} мин, рейтинг {game.Rating}");
 }
 
-BoardGame newGame = new BoardGame("Монополия", 2, 6, 120);
-games.Add(newGame);
+Console.WriteLine($"Долгих игр (от 60 мин): {catalog.CountLongGames(60)}");
 
-int longGames = 0;
-foreach (BoardGame game in games) {
-    if (game.PlayTimeMinutes >= 60) {
-        longGames += 1;
-    }
-    Hero? found = guild.FindHeroByName(" аРтЁм ");
-if (found != null) {
-    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
+BoardGame? foundGame = catalog.FindGameByTitle("каркассон");
+if (foundGame != null) {
+    Console.WriteLine($"Найдена игра: {foundGame.Title}");
 } else {
-    Console.WriteLine("По запросу « аРтЁм » никого нет.");
+    Console.WriteLine("Игра не найдена.");
 }
-Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
-Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
-Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
-}
-Console.WriteLine($"Долгих игр (от 60 мин): {longGames}");
+
+Console.WriteLine($"Удалён отсутствующий: {catalog.RemoveGame("Шашки")}");
+Console.WriteLine($"Игр после проверок: {catalog.GameCount}");
 
 carcassonne.SetRating(9.0);
 Console.WriteLine($"Каркассон через список: {games[0].Rating}");
+Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
+Hero? assigned = floatQuest.AssignedHero;
+if (assigned != null) {
+    Console.WriteLine($"Исполнитель: {assigned.Name}");
+}
+Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+Console.WriteLine($"Завершение: {board.TryComplete(101)}");
+Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
+Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
+Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine();
+Console.WriteLine(floatQuest.GetInfo());
+Console.WriteLine(sergey.GetInfo());
